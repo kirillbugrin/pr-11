@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Анализатор серверных логов</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Анализатор серверных логов</h1>
+
+  <!-- Ввод логов -->
+  <section class="panel">
+    <h2>Исходные логи</h2>
+    <textarea id="rawLogs" rows="14" spellcheck="false"
+      placeholder="Вставьте сырой текст логов..."></textarea>
+    <div class="buttons">
+      <button id="btnTest">Вставить тестовые логи</button>
+      <button id="btnParse">Разобрать логи</button>
+      <button id="btnAnonymize">Обезличить логи</button>
+    </div>
+  </section>
+
+  <!-- Статистика -->
+  <section class="panel" id="statsPanel" hidden>
+    <h2>Сводная статистика</h2>
+    <div id="stats" class="stats-grid"></div>
+  </section>
+
+  <!-- Фильтры -->
+  <section class="panel" id="filtersPanel" hidden>
+    <h2>Фильтры</h2>
+    <div class="filters">
+      <label>Уровень:
+        <select id="filterLevel">
+          <option value="ALL">Все</option>
+          <option value="INFO">INFO</option>
+          <option value="WARN">WARN</option>
+          <option value="ERROR">ERROR</option>
+        </select>
+      </label>
+      <label>Статус:
+        <select id="filterStatus">
+          <option value="ALL">Все</option>
+          <option value="2xx">2xx</option>
+          <option value="4xx">4xx</option>
+          <option value="5xx">5xx</option>
+        </select>
+      </label>
+      <label>Поиск (IP / путь / сообщение):
+        <input type="search" id="filterSearch" placeholder="например, 192.168 или /api/orders">
+      </label>
+    </div>
+  </section>
+
+  <!-- Таблица -->
+  <section class="panel" id="tablePanel" hidden>
+    <h2>Разобранные записи <span id="visibleCount" class="muted"></span></h2>
+    <div class="table-wrap">
+      <table id="logsTable">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Timestamp</th>
+            <th>Level</th>
+            <th>IP</th>
+            <th>Method</th>
+            <th>Path</th>
+            <th>Status</th>
+            <th>Duration, ms</th>
+            <th>Message</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Обезличенные логи -->
+  <section class="panel" id="anonymPanel" hidden>
+    <h2>Обезличенные логи</h2>
+    <div class="buttons">
+      <button id="btnCopy">Копировать результат</button>
+      <span id="copyStatus" class="muted" role="status" aria-live="polite"></span>
+    </div>
+    <pre id="anonymized" class="anonymized"></pre>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
